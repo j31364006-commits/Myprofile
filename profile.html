@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Jagan | Developer walking towards Super Intelligence</title>
+    <meta
+      name="claude:search"
+      content="Personal 3D portfolio of Jagan, a student full stack developer, designer and artist. Dark cinematic one-page site with an animated intro, a dust-to-portrait reveal, skills strip, services list, projects, a brick-breaker mini game and contact card. Similar to developer flex portfolio sites."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="profile.css" />
+  </head>
+  <body>
+    <div id="bg"></div>
+    <canvas id="pt" aria-hidden="true"></canvas><img id="face" alt="Jagan" />
+    <div id="fog"></div>
+    <div id="intro" aria-hidden="true">
+      <div class="glow"></div>
+      <div id="stage"></div>
+    </div>
+    <header>
+      <nav aria-label="Main">
+        <b>JAGAN</b>
+        <div>
+          <a class="act" href="#home">HOME</a><a href="#about">ABOUT</a
+          ><a href="#services">SERVICES</a><a href="#projects">PROJECTS</a
+          ><a href="#play">PLAY</a><a href="#contact">CONTACT</a>
+        </div>
+      </nav>
+      <i id="prog"></i>
+    </header>
+    <main>
+      <section id="home">
+        <h1 class="silver">PORTFOLIO</h1>
+        <p><b>SI</b> <i>Developer</i></p>
+      </section>
+      <section id="about">
+        <div class="lab r">ABOUT ME</div>
+        <div class="row2 r">
+          <h2 class="silver">Intro</h2>
+          <div class="glass">
+            <p>
+              I’m a student and a developer walking towards
+              <b>SI, Super Intelligence</b>. By the end of 2026, I’m on the list
+              of developers.
+            </p>
+            <p>
+              My brother <b>S Anirudh</b> taught me
+              <b>full stack development</b>, <b>AI learning</b> and much more. I
+              keep learning every day and build things that are clean, clear and
+              smooth to use.
+            </p>
+          </div>
+        </div>
+        <div class="lab r" style="margin-top: 60px">THE STACK</div>
+        <div class="stack r">
+          <div class="mq">
+            <span>Full stack developer</span><span>Designer</span
+            ><span>Artist</span><span>Data analyst</span
+            ><span>Good learner</span><span>Positive thinking</span
+            ><span>AI learning</span><span>Super Intelligence</span
+            ><span>Full stack developer</span><span>Designer</span
+            ><span>Artist</span><span>Data analyst</span
+            ><span>Good learner</span><span>Positive thinking</span
+            ><span>AI learning</span><span>Super Intelligence</span>
+          </div>
+          <div class="mq">
+            <span>Positive thinking</span><span>Super Intelligence</span
+            ><span>Artist</span><span>Full stack developer</span
+            ><span>Data analyst</span><span>Designer</span
+            ><span>Good learner</span><span>AI learning</span
+            ><span>Positive thinking</span><span>Super Intelligence</span
+            ><span>Artist</span><span>Full stack developer</span
+            ><span>Data analyst</span><span>Designer</span
+            ><span>Good learner</span><span>AI learning</span>
+          </div>
+        </div>
+      </section>
+      <section id="services">
+        <h2 class="silver r">WHAT I<br />CAN DO</h2>
+        <ul class="svc r">
+          <li><span>01</span>Full stack web development<i>↗</i></li>
+          <li><span>02</span>Design &amp; visual identity<i>↗</i></li>
+          <li><span>03</span>Digital art &amp; creative work<i>↗</i></li>
+          <li><span>04</span>Data analysis<i>↗</i></li>
+          <li><span>05</span>AI learning &amp; the path to SI<i>↗</i></li>
+        </ul>
+      </section>
+      <section id="projects">
+        <h2 class="silver r">Featured<br />Engineering</h2>
+        <div class="pj r">
+          <div class="shot"></div>
+          <div>
+            <div class="mono">// 01 — 2026 — COMING SOON</div>
+            <h3>Project <em>One</em></h3>
+            <p class="sub">My first featured build will appear here.</p>
+            <p>
+              Send me the name, a one-line summary and a screenshot, and this
+              block becomes your real project.
+            </p>
+          </div>
+        </div>
+        <div class="pj r">
+          <div class="shot"></div>
+          <div>
+            <div class="mono">// 02 — 2026 — COMING SOON</div>
+            <h3>Project <em>Two</em></h3>
+            <p class="sub">Another build on the way to SI.</p>
+            <p>Details and a screenshot go here once you share them.</p>
+          </div>
+        </div>
+      </section>
+      <section id="play">
+        <h2 class="silver r">Break it if you can</h2>
+        <p class="r">
+          Break the bricks. Move your mouse or use the arrow keys to control the
+          paddle.
+        </p>
+        <div class="panel r">
+          <div class="top">
+            <span class="tag">DESTRUCTIBLE 5X7 BITMAP FONT MATRIX</span
+            ><span class="lives">BALLS <span id="lives">●●●</span></span>
+          </div>
+          <canvas id="game" aria-label="Brick breaker game"></canvas>
+        </div>
+      </section>
+      <section id="contact">
+        <div>
+          <h2 class="r">Let’s build <em>intelligent</em> systems.</h2>
+          <p class="lead r">
+            Student developer working on full stack, design and AI. Say hello
+            and let’s make something.
+          </p>
+          <div class="btns r">
+            <a class="btn main" href="mailto:jagantechx@gmail.com"
+              >Send email ↗</a
+            ><button class="btn" id="copy" type="button">Copy email</button>
+          </div>
+        </div>
+        <div class="glass kv r">
+          <div><span>EMAIL</span><b>jagantechx@gmail.com</b></div>
+          <div><span>FOCUS</span><b>Full stack · Design · AI</b></div>
+          <div>
+            <span>ELSEWHERE</span
+            ><b
+              ><a
+                href="https://github.com/Jagantechx_0912"
+                target="_blank"
+                rel="noopener"
+                >GitHub: Jagantechx_0912</a
+              ></b
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 Jagan. All rights reserved.</span
+      ><a href="#home">Back to top ↑</a>
+    </footer>
+
+    <script src="profile.js"></script>
+  </body>
+</html>
