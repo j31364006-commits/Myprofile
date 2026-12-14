@@ -39,7 +39,7 @@
     HX = 0.47;
   var meas = document.createElement("span");
   meas.style.cssText =
-    "position:absolute;visibility:hidden;white-space:nowrap;font:700 100px Outfit,system-ui,sans-serif;letter-spacing:-.02em";
+    'position:absolute;visibility:hidden;white-space:nowrap;font:italic 400 100px "Instrument Serif",Georgia,serif;letter-spacing:.025em';
   meas.textContent = "PORTFOLIO";
   document.body.appendChild(meas);
   function fit() {
@@ -53,10 +53,10 @@
     c.width = w;
     c.height = h;
     var x = c.getContext("2d");
-    x.font = "800 100px Outfit,system-ui,sans-serif";
+    x.font = 'italic 400 100px "Instrument Serif",Georgia,serif';
     var w100 = x.measureText("JAGAN").width || 330;
     var fs = Math.min((100 * 0.96 * w) / w100, (0.36 * h) / 0.72);
-    x.font = "800 " + fs + "px Outfit,system-ui,sans-serif";
+    x.font = 'italic 400 ' + fs + 'px "Instrument Serif",Georgia,serif';
     x.textAlign = "center";
     x.textBaseline = "middle";
     x.fillStyle = "#fff";
@@ -251,9 +251,10 @@
         }),
       ]);
     } catch (e) {}
-    var ball = mk("ball"),
-      bar = mk("bar"),
+    var mark = mk("mark"),
+      star = mk("star"),
       row = mk("row");
+    mark.textContent = "J";
     "JAGAN".split("").forEach(function (c) {
       var s = document.createElement("span");
       s.textContent = c;
@@ -264,10 +265,32 @@
     var sp = [].slice.call(row.children),
       FR = sp.map(rr),
       V = Math.min(innerWidth, innerHeight),
-      BR = rr(ball),
-      BAR = rr(bar);
+      BR = rr(mark);
+    star.animate(
+      [
+        {
+          opacity: 0,
+          transform: "scale(.25)",
+          filter: "drop-shadow(0 0 2px #aab4ff88)",
+        },
+        {
+          opacity: 1,
+          transform: "scale(1.15)",
+          filter: "drop-shadow(0 0 24px #aab4ffff)",
+          offset: 0.35,
+        },
+        {
+          opacity: 0,
+          transform: "scale(1.8)",
+          filter: "drop-shadow(0 0 36px #aab4ffff)",
+        },
+      ],
+      { duration: 1000, easing: "ease-out", fill: "forwards" },
+    ).onfinish = function () {
+      star.remove();
+    };
     await sleep(500);
-    ball.animate(
+    mark.animate(
       [
         {
           opacity: 1,
@@ -298,36 +321,11 @@
       fx(BR.x, BR.y, V * 0.5, 0.8);
     }, 1170);
     await sleep(1700);
-    bar.animate(
-      [
-        { opacity: 1, transform: "translateY(-60vh) scaleY(1.3)" },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: 420, easing: "cubic-bezier(.5,0,1,.6)", fill: "forwards" },
+    mark.animate(
+      [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.8)" }],
+      { duration: 300, easing: "ease-out", fill: "forwards" },
     );
-    await sleep(420);
-    fx(BAR.x, BAR.y, V * 0.8, 1);
-    await sleep(1100);
-    var B0 = rr(bar),
-      cur = "none";
-    function mv(x, y, rot, sc, ms) {
-      var t =
-        "translate(" +
-        (x - B0.x) +
-        "px," +
-        (y - B0.y) +
-        "px) rotate(" +
-        rot +
-        "deg) scaleY(" +
-        sc +
-        ")";
-      bar.animate([{ transform: cur }, { transform: t }], {
-        duration: ms,
-        easing: "ease-in-out",
-        fill: "forwards",
-      });
-      cur = t;
-    }
+    await sleep(300);
     function spawn(i, tx, ty, dl) {
       var s = sp[i],
         f = FR[i];
@@ -358,36 +356,19 @@
       }, dl + 80);
     }
     var T1 = { x: FR[1].x - FR[1].w * 0.9, y: FR[1].y - FR[1].h * 0.2 };
-    mv(T1.x, T1.y, -65, 1, 650);
-    await sleep(560);
     spawn(1, T1.x, T1.y, 0);
     spawn(2, T1.x, T1.y, 140);
     await sleep(800);
     var T2 = { x: FR[3].x + FR[3].w * 0.1, y: FR[3].y - FR[3].h * 0.15 };
-    mv(T2.x, T2.y, 55, 1, 650);
-    await sleep(560);
     spawn(3, T2.x, T2.y, 0);
     spawn(4, T2.x, T2.y, 140);
     await sleep(1000);
-    mv(FR[0].x, FR[0].y, 0, (FR[0].h * 0.62) / 84, 600);
-    ball.animate(
-      [
-        { opacity: 1, transform: "none" },
-        { opacity: 0, transform: "translate(-4vw,2vh)" },
-      ],
-      { duration: 600, fill: "forwards" },
-    );
-    await sleep(580);
+    fx(FR[0].x, FR[0].y, V * 0.4, 0.9);
     sp[0].animate([{ opacity: 0 }, { opacity: 1 }], {
       duration: 350,
       fill: "forwards",
     });
-    bar.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: 300,
-      delay: 120,
-      fill: "forwards",
-    });
-    await sleep(1900);
+    await sleep(3900);
     var T = "PORTFOLIO",
       ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     sp = [].slice.call(row.children);
