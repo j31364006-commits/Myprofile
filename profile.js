@@ -8,7 +8,8 @@
     face = document.getElementById("face"),
     bgl = document.getElementById("bg"),
     fog = document.getElementById("fog");
-  var N = 28000,
+  var mobile = matchMedia("(max-width: 760px), (pointer: coarse)").matches,
+    N = mobile ? 7000 : 18000,
     tu = new Float32Array(N),
     tv = new Float32Array(N),
     ix = new Float32Array(N),
@@ -111,6 +112,7 @@
     }
   }
   function loop(now) {
+    if (reduce) return;
     requestAnimationFrame(loop);
     var s = Math.min(1, scrollY / (h * 0.7)),
       k = cs < 0 ? 0 : Math.max(0, Math.min(1, (now - cs) / 3800));
@@ -143,7 +145,7 @@
     cx.putImageData(img, 0, 0);
     so(cv, Math.min(1, k * 5) * o);
   }
-  requestAnimationFrame(loop);
+  if (!reduce) requestAnimationFrame(loop);
   var io = new IntersectionObserver(
     function (es) {
       es.forEach(function (e) {
@@ -432,7 +434,8 @@
     mn = document.querySelector("main"),
     last = scrollY,
     tilt = 0,
-    rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rm = matchMedia("(prefers-reduced-motion: reduce)").matches,
+    mobile = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
   var init = true;
   function f() {
     requestAnimationFrame(f);
@@ -450,7 +453,7 @@
     links.forEach(function (a, i) {
       a.classList.toggle("act", i === cur);
     });
-    if (!rm) {
+    if (!rm && !mobile) {
       tilt += (Math.max(-6, Math.min(6, v * 0.18)) - tilt) * 0.1;
       mn.style.transform =
         Math.abs(tilt) < 0.02
@@ -511,7 +514,7 @@
     W = cv.parentElement.clientWidth - 30;
     c = Math.max(4, Math.floor(W / 44));
     H = c * 30;
-    var d = devicePixelRatio || 1;
+    var d = Math.min(devicePixelRatio || 1, 2);
     cv.style.width = W + "px";
     cv.style.height = H + "px";
     cv.width = W * d;

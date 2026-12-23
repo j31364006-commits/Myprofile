@@ -800,3 +800,116 @@ section#home {
 #fog {
   will-change: transform, opacity;
 }
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+  nav {
+    padding: 6px 12px;
+  }
+  nav div {
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav div::-webkit-scrollbar {
+    display: none;
+  }
+  nav a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+  }
+  section {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 92px 20px 56px;
+  }
+  section#home {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 0 20px calc(7vh + 16px);
+  }
+  .row2 {
+    gap: 22px;
+  }
+  .stack {
+    margin: 30px -20px 0;
+    transform: perspective(900px) rotateX(10deg) rotateZ(-2deg);
+  }
+  .mq {
+    gap: 28px;
+    font-size: 11px;
+  }
+  .mq span::after {
+    margin-left: 28px;
+  }
+  .svc li {
+    gap: 12px;
+    padding: 18px 10px;
+    font-size: clamp(12px, 3.2vw, 15px);
+  }
+  .svc li span,
+  .svc li i {
+    flex-shrink: 0;
+  }
+  .pj {
+    gap: 20px;
+    margin-top: 42px;
+  }
+  #play .panel {
+    padding: 10px 8px;
+  }
+  .panel .top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .panel .tag {
+    font-size: 8px;
+    letter-spacing: 0.03em;
+  }
+  #contact h2 {
+    font-size: clamp(36px, 10vw, 64px);
+  }
+  .glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .kv div b {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .btn {
+    min-height: 44px;
+  }
+  footer {
+    flex-wrap: wrap;
+    padding: 22px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+    font-size: 10px;
+  }
+}
+
+@media (hover: none) {
+  .svc li:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+  .svc li:hover span {
+    color: var(--mute);
+  }
+  .shot:hover {
+    border-color: var(--line);
+    transform: none;
+  }
+  .btn:hover {
+    border-color: var(--line);
+  }
+}
